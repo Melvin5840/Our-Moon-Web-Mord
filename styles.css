@@ -1,0 +1,727 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --teal-dark:#0f5755;
+    --teal:#2d7a78;
+    --teal-light:#6ea6a4;
+
+    --lime:#d8e64f;
+
+    --white:#ffffff;
+    --text:#486764;
+}
+
+body{
+    font-family:'Source Sans 3',sans-serif;
+    overflow-x:hidden;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+
+.navbar{
+    background-color:#ffffffDF;;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+
+    padding:3px 8%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    z-index:100;
+}
+
+.logo h2{
+    color:#496763FF;
+    font-size:20px;
+    font-weight:800;
+}
+
+.nav-links{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+.nav-links a{
+    color: #496763FF;;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    opacity:.7;
+}
+
+.donate-btn{
+    background:#496763FF;
+    color:white;
+
+    padding:12px 24px;
+    border-radius:999px;
+
+    text-decoration:none;
+    font-weight:700;
+}
+
+/* =====================
+   HERO
+===================== */
+
+.hero{
+    position:relative;
+
+    min-height:70vh;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 8%;
+
+    overflow:hidden;
+
+    background-image: url(hs.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+
+    max-width:700px;
+}
+
+.hero h1{
+    color:white;
+
+    font-size:clamp(1rem,4vw,4rem);
+
+    font-weight:800;
+
+    line-height:.95;
+
+    margin-bottom:30px;
+}
+
+.hero p{
+    color:white;
+
+    max-width:550px;
+
+    font-size:1.3rem;
+
+    line-height:1.6;
+
+    margin-bottom:40px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+}
+
+.btn-primary,
+.btn-secondary{
+    padding:15px 28px;
+    border-radius:999px;
+
+    text-decoration:none;
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--lime);
+    color:#1d3f3d;
+}
+
+.btn-secondary{
+    border:2px solid white;
+    color:white;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover{
+    transform:translateY(-3px);
+}
+
+/* =====================
+   DECORATIVE CIRCLES
+===================== */
+
+.hero-pattern{
+    position:absolute;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
+}
+
+.pattern-1{
+    width:900px;
+    height:900px;
+
+    right:-300px;
+    top:-150px;
+}
+
+.pattern-2{
+    width:1200px;
+    height:1200px;
+
+    right:-450px;
+    top:-300px;
+}
+
+/* Container to match your Penpot alignment */
+.pill-container {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Base pill button styling */
+.pill-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+  height: 25%;
+  text-decoration: none;
+  border-radius: 50px; /* Gives the perfect capsule shape */
+  background-color: rgba(255, 255, 255, 0); /* Semi-transparent pill fill */
+  backdrop-filter: blur(8px); /* Optional: Gives a premium glassy look */
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  overflow: visible; /* Allows the outer ring to pop out naturally */
+}
+
+/* The text wrapper to ensure text stays crisp on top */
+.pill-text {
+  color: #ffffff;
+  font-size:0.75em;
+  letter-spacing: -0.2px;
+  z-index: 2;
+}
+
+/* --- THE ACCENT RINGS --- */
+/* Creating the outer crescent ring effect using pseudo-elements */
+.pill-button::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 56px;
+  padding: 3px; /* Controls the thickness of the colored line */
+  background: transparent;
+  /* Masking out the center so only a thin outer line shows */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* OM Experience - Yellow Accent Ring facing Left */
+.pill-button.experience::before {
+  background: linear-gradient(90deg, #e4eb62FF 30%, transparent 70%);
+}
+
+/* OM Network - Pink Accent Ring facing Left */
+.pill-button.network::before {
+  background: linear-gradient(90deg, #d166a7FF 30%, transparent 70%);
+}
+
+/* Apply to OM - Cyan Accent Ring facing Right */
+.pill-button.apply::before {
+  background: linear-gradient(90deg, #128f8bFF 30%, transparent 70%);
+}
+
+/* --- HOVER EFFECTS (Bonus Interaction) --- */
+.pill-button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px); /* Subtle lift on hover */
+}
+
+.info-card {
+  /* Layout and Spacing */
+  max-width: 400px;
+  padding: 10px 20px;
+  margin-top: 60px;
+  margin-left: 100px;
+  
+  /* The Signature Left Border */
+  border-left: 6px solid #e2f14b; /* Lime/Yellow accent color */
+  border-radius: 20px; /* Slight rounding for a modern feel */}
+
+.volunteer-text {
+    color: #546a67FF;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+
+}
+
+
+.pill {
+    font-size: 18px;
+}
+.volunter-pill{
+    background-color: #d8e64f;
+    max-width: 220px;
+    padding: 5px;
+    border-radius: 50px;
+    margin-left: 35%;
+    margin-top: 8%;
+}
+
+.text-box {
+    max-width: 70%;
+    padding-left: 15%;
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.2;
+    color: #496763FF;
+    padding-top: 2%;
+
+}
+
+.image-box img {
+    max-width: 400px;
+    max-height: 350px;
+    border-radius: 30px;
+}
+
+.unemployment-bit {
+    display: flex;
+    padding: 5%;
+}
+
+.qoute-card {
+    background-color: #d8e64f;
+    max-width: 400px;
+    max-height: 220px;
+    padding-top: 2%;
+    margin-top: 6%;
+    box-shadow: 4px 4px 4px 0px #00000033;
+}
+
+.qoute {
+    color: white;
+    font-style: italic;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 2;
+    text-align: center;
+    padding: 15px;
+}
+
+.qoute-by {
+    text-align: end;
+}
+
+.emelda {
+    padding-left: 15%;
+}
+
+.volunteer-bit {
+    margin-left: 20%;
+}
+
+.more-button {
+    background: #128f8bFF;
+    color: white;
+    box-shadow: 0px 4px 4px 0px #00000066;
+    border-radius: 30px;
+    text-decoration: none;
+    padding: 5px 25px;
+    margin-left: 50%;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* From Uiverse.io by dexter-st */ 
+.loader-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  width: auto;
+  margin: 2rem;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 1.6em;
+  font-weight: 600;
+  user-select: none;
+  color: #140e08;
+
+  scale: 2;
+}
+
+.loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+
+  background-color: transparent;
+  mask: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 6px,
+    black 6px,
+    black 9px
+  );
+}
+
+.loader::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: radial-gradient(circle at 50% 50%, #ff0 0%, transparent 50%),
+    radial-gradient(circle at 45% 45%, #f00 0%, transparent 45%),
+    radial-gradient(circle at 55% 55%, #0ff 0%, transparent 45%),
+    radial-gradient(circle at 45% 55%, #0f0 0%, transparent 45%),
+    radial-gradient(circle at 55% 45%, #00f 0%, transparent 45%);
+  mask: radial-gradient(
+    circle at 50% 50%,
+    transparent 0%,
+    transparent 10%,
+    black 25%
+  );
+  animation:
+    transform-animation 2s infinite alternate,
+    opacity-animation 4s infinite;
+  animation-timing-function: cubic-bezier(0.6, 0.8, 0.5, 1);
+}
+
+@keyframes transform-animation {
+  0% {
+    transform: translate(-55%);
+  }
+  100% {
+    transform: translate(55%);
+  }
+}
+
+@keyframes opacity-animation {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0;
+  }
+}
+
+.loader-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: loader-letter-anim 4s infinite linear;
+  z-index: 2;
+}
+
+.loader-letter:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.loader-letter:nth-child(2) {
+  animation-delay: 0.205s;
+}
+.loader-letter:nth-child(3) {
+  animation-delay: 0.31s;
+}
+.loader-letter:nth-child(4) {
+  animation-delay: 0.415s;
+}
+.loader-letter:nth-child(5) {
+  animation-delay: 0.521s;
+}
+.loader-letter:nth-child(6) {
+  animation-delay: 0.626s;
+}
+.loader-letter:nth-child(7) {
+  animation-delay: 0.731s;
+}
+.loader-letter:nth-child(8) {
+  animation-delay: 0.837s;
+}
+.loader-letter:nth-child(9) {
+  animation-delay: 0.942s;
+}
+.loader-letter:nth-child(10) {
+  animation-delay: 1.047s;
+}
+
+@keyframes loader-letter-anim {
+  0% {
+    filter: blur(0px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+    text-shadow: 0 0 4px #8d8379;
+    filter: blur(0px);
+    transform: scale(1.1) translateY(-2px);
+  }
+  20% {
+    opacity: 0.2;
+    filter: blur(0px);
+  }
+  100% {
+    filter: blur(5px);
+    opacity: 0;
+  }
+}
+
+.wow{
+    margin-left: 30%;
+}
+
+.trans {
+    /* Initial state: hidden and pushed down */
+    opacity: 0;
+    transform: translateY(3%);
+    transition: opacity 3.2s ease-out, transform 1.2s ease-out;
+    }
+
+    /* This class will be added by JavaScript when the user scrolls to it */
+    .trans.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dynamic-hero-shape {
+  margin-top: 3%;
+  height: 628px;
+  background-color: #128f8b;
+  
+  /* Creates a flat top, straight sides, and an upward arrow/chevron cutout at the bottom */
+
+
+  /* Layout alignment for your content */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0px;
+
+}
+
+.identity {
+  color: #e4eb62FF;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 3%;
+}
+
+.identity-bit {
+  display: flex;
+  margin-left: 15%;
+  margin-bottom: 12%;
+  margin-top: 3%;
+}
+
+.identity-text {
+  color: white;
+}
+
+.prob {
+  height: 800px;
+  background: white;
+  clip-path: polygon(
+    0% 0%,      /* Top-left corner */
+    40% 30%,
+    100% 0%,    /* Top-right corner */
+    100% 100%,   /* The peak of the arrow in the bottom center */
+    0% 100%)
+
+}
+
+.iron-man {
+  position: -webkit-sticky; /* For Safari compatibility */
+  position: sticky;
+  
+  /* This stops it precisely in the middle of the viewport */
+  /* 50vh (middle) minus roughly half the card's height */
+  top: calc(5vh);
+
+  z-index: -1;
+}
+
+.shape-cont {
+  background-color: white;
+}
+
+.ylp-shape {
+    background: #496763FF;
+    clip-path: polygon(
+        0% 20%,
+        50% 0%,
+        100% 20%,
+        100% 100%,
+        0% 100%
+    );
+
+    position: relative;
+    width: 100%;
+    min-height: 1400px; /* adjust as needed */
+    padding-top: 180px;
+    padding-bottom: 100px;
+    overflow: visible;
+}
+
+.pill-tag h3 {
+    font-weight: bold;
+}
+
+ylp-tag h1{
+    margin-top: 10%;
+}
+
+#first-pill-tag {
+    position: absolute;
+    right: 15%;
+    top: 35%;
+    background-color:#128f8bFF;
+}
+
+#second-pill-tag {
+    position: absolute;
+    left: 13%;
+    top: 70%;
+    background-color: #d8e64f;
+}
+
+.message-box {
+    background-color: aqua;
+    font-size: 1rem;
+    width: 30%;
+    padding: 2%;
+    text-align: center;
+    box-shadow: 4px 4px 4px 0px #00000033;
+    font-style: italic;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+#ylp-image {
+    border-radius: 50px;
+    max-width: 50%;
+    position: absolute;
+    top: 35%;
+    left: 5%;
+    box-shadow: 4px 4px 4px 0px #00000033;
+
+
+}
+
+#second-message {
+    position: absolute;
+    top: 75%;
+    margin-left: 2%;
+    background-color: #128f8bFF;
+}
+
+#first-message {
+    background-color: #d8e64f;
+    position: absolute;
+    top: 40%;
+    right: 5%;
+}
+
+.youtube-vid {
+    display: flex;
+    width: 40%;
+    height: 15%;
+    position: absolute;
+    top: 75%;
+    right: 5%;
+}
+
+.split-text-container {
+    display: flex;
+    font-size: 5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    overflow: hidden;
+    margin-bottom: 10vh; /* Padding at the bottom */
+    justify-content: center;
+}
+
+.text-part {
+    display: inline-block;
+    position: relative;
+    /* Removed immediate animation properties from here */
+}
+
+/* Initial States: Hidden outside the bounds */
+.text-part.left {
+    color: #128f8bFF;
+    transform: translateX(-200%);
+}
+
+.text-part.right {
+    transform: translateX(200%);
+}
+
+/* Triggered States: When the container gets the 'active' class via JavaScript */
+.active .text-part.left {
+    animation: slide-in-left 2s ease-out forwards;
+}
+
+.active .text-part.right {
+    animation: slide-in-right 2s ease-out forwards;
+}
+
+@keyframes slide-in-left {
+    0% { transform: translateX(-200%); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+    0% { transform: translateX(200%); }
+    100% { transform: translateX(0); }
+}
+
+
+.ylp-tag {
+    position: absolute;
+    left: 33%;
+    top: 0%;
+    font-size: xx-large;
+}
+
+.pill-tag {
+    padding: 0% 1%;
+    border-radius: 50px;
+    color: #383d4e;
+}
