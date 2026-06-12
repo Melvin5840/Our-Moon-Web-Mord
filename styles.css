@@ -358,6 +358,38 @@ body{
     font-weight: 700;
 }
 
+.more-button2 {
+    display: flex;
+    position: absolute;
+    background: #128f8bFF;
+    color: white;
+    box-shadow: 0px 4px 4px 0px #00000066;
+    border-radius: 30px;
+    text-decoration: none;
+    padding: 5px 25px;
+    font-size: 20px;
+    font-weight: 700;
+
+    top: 75%;
+    left: 50%;
+  }
+
+  .more-button3 {
+    display: flex;
+    position: absolute;
+    background: #496763FF;
+    color: white;
+    box-shadow: 0px 4px 4px 0px #00000066;
+    border-radius: 30px;
+    text-decoration: none;
+    padding: 5px 25px;
+    font-size: 20px;
+    font-weight: 700;
+
+    top: 96%;
+    left: 48%;
+  }
+
 /* From Uiverse.io by dexter-st */ 
 .loader-wrapper {
   position: relative;
@@ -509,7 +541,7 @@ body{
     /* Initial state: hidden and pushed down */
     opacity: 0;
     transform: translateY(3%);
-    transition: opacity 3.2s ease-out, transform 1.2s ease-out;
+    transition: opacity 2.2s ease-out, transform 1.2s ease-out;
     }
 
     /* This class will be added by JavaScript when the user scrolls to it */
@@ -593,7 +625,7 @@ body{
 
     position: relative;
     width: 100%;
-    min-height: 1400px; /* adjust as needed */
+    min-height: 1600px; /* adjust as needed */
     padding-top: 180px;
     padding-bottom: 100px;
     overflow: visible;
@@ -675,22 +707,24 @@ ylp-tag h1{
     overflow: hidden;
     margin-bottom: 10vh; /* Padding at the bottom */
     justify-content: center;
+    z-index: 2;
 }
 
 .text-part {
     display: inline-block;
     position: relative;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
     /* Removed immediate animation properties from here */
 }
 
 /* Initial States: Hidden outside the bounds */
 .text-part.left {
     color: #128f8bFF;
-    transform: translateX(-200%);
+    transform: translateX(-50%);
 }
 
 .text-part.right {
-    transform: translateX(200%);
+    transform: translateX(50%);
 }
 
 /* Triggered States: When the container gets the 'active' class via JavaScript */
@@ -703,12 +737,12 @@ ylp-tag h1{
 }
 
 @keyframes slide-in-left {
-    0% { transform: translateX(-200%); }
+    0% { transform: translateX(-50%); }
     100% { transform: translateX(0); }
 }
 
 @keyframes slide-in-right {
-    0% { transform: translateX(200%); }
+    0% { transform: translateX(50%); }
     100% { transform: translateX(0); }
 }
 
@@ -724,4 +758,145 @@ ylp-tag h1{
     padding: 0% 1%;
     border-radius: 50px;
     color: #383d4e;
+}
+
+.on-network {
+    padding-top: 5%;
+    background: #128f8bFF;
+    position: relative;
+    height: 245vh;
+
+}
+
+.alumni-image {
+    display: flex;
+    border-radius: 20px;
+    max-width: 90%;
+    position: absolute;
+    top: 53%;
+    margin-left: 4%;
+    justify-content: center;
+}
+
+.post-image {
+    display: flex;
+    max-width: 30%;
+    position: absolute;
+    top: 18%;
+    right: 8%;
+    border-radius: 50px;
+}
+
+.on-text-box {
+    font-size:medium;
+    box-shadow: 4px 4px 4px 4px #00000033;
+    padding: 2%;
+    color: white;
+}
+
+.on-tag {
+    background-color: #d8e64f;
+    width: fit-content;
+    padding: 1px 1%;
+    border-radius: 50px;
+}
+
+.on-title-tag {
+    display: flex;
+    justify-content: center;
+    font-size: xx-large;
+}
+
+#second-on-text-box {
+    max-width: 95%;
+    position: absolute;
+    bottom: 7%;
+    margin-left: 10%;
+}
+
+#first-on-text-box {
+    max-width: 45%;
+    position: absolute;
+    left: 5%;
+    top: 22%;
+}
+
+#on-post-tag {
+    position: absolute;
+    top: 17%;
+    left: 18%;
+}
+
+#on-post-tag {
+    position: absolute;
+    top: 17%;
+    left: 18%;
+    color: #496763FF;
+  }
+
+#on-alumni-tag {
+    position: absolute;
+    top: 49%;
+    left: 20%;
+    color: #496763FF;
+}
+
+#on-learn-more1{
+    position: absolute;
+    left: 48%;
+    top: 49%;
+    padding: 0.5% 3%;
+    background-color: #128f8bFF;
+    box-shadow: 0px 4px 4px 0px #00000066;
+    color: white;
+}
+
+#on-learn-more2 {
+    position: absolute;
+    left: 48%;
+    top: 95%;
+    padding: 0.5% 3%;
+    background-color: #128f8bFF;
+    box-shadow: 0px 4px 4px 0px #00000066;
+    color: white;
+}
+
+#on-text-left {
+  color: white;
+}
+
+#on-text-right {
+  color: #d166a7FF;
+}
+
+.spacer {
+  background-color: white;
+  height: 40vh;
+  width: 100%;
+}
+
+.split-text-container{
+  text-shadow: 4px 4px 4px 0px #00000033;
+}
+
+img {
+  box-shadow: 0px 4px 4px 0px #00000066;
+
+}
+
+.on-container {
+  background: white;
+}
+
+.on-network {
+  clip-path: polygon(
+    0% 5%,      /* Top-left corner */
+    50% 00%,
+    100% 5%,    /* Top-right corner */
+    100% 100%,   /* The peak of the arrow in the bottom center */
+    0% 100%)
+}
+
+.spacer {
+  height: 60vh;
 }

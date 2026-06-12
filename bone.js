@@ -29,13 +29,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // ========================================================
   // 2. NEW CODE: For the '.split-text-container' at the bottom
   // ========================================================
-  const splitTarget = document.querySelector('.split-text-container');
+  const splitTarget = document.querySelectorAll('.split-text-container');
 
-  // Only run this part if the split-text element actually exists on the current page
-  if (splitTarget) {
+  // 1. Check if the NodeList actually has elements in it
+  if (splitTarget.length > 0) {
     const splitOptions = {
       root: null, 
-      rootMargin: "0px 0px -50% 0px", // Triggers precisely when element hits half the screen
+      rootMargin: "0px 0px -50% 0px", 
       threshold: 0 
     };
 
@@ -43,14 +43,15 @@ document.addEventListener("DOMContentLoaded", () => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          // Stop observing the split text container once animated
           observer.unobserve(entry.target); 
         }
       });
     }, splitOptions);
 
-    // Observe the split text container
-    splitObserver.observe(splitTarget);
+    // 2. Loop through each container and observe them individually
+    splitTarget.forEach(container => {
+      splitObserver.observe(container);
+    });
   }
 
 });
